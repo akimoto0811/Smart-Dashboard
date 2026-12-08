@@ -9,8 +9,8 @@ const TEXT = {
   en: {},
   tc: {
     back: '主頁', title: '提示通知',
-    installTitle: '請先加入主畫面', installDesc: 'iPhone 只容許主畫面上的 App 發出通知。請在 Safari 按「分享」→「加入主畫面」，再由該圖示開啟 HK Dashboard 並返回此頁。',
-    pushTitle: '此手機的通知', enableBtn: '開啟通知', testBtn: '發送測試通知',
+    installTitle: '請先加入主畫面', installDesc: 'iPhone 及 iPad 只容許主畫面上的 App 發出通知。請在 Safari 按「分享」→「加入主畫面」，再由該圖示開啟 HK Dashboard 並返回此頁。',
+    pushTitle: '此裝置的通知', enableBtn: '開啟通知', testBtn: '發送測試通知',
     favTitle: '收藏提示', favDesc: '揀選收藏、乘車日子及時間。下一班巴士或列車快到時會通知你。',
     keysTitle: '設定（只限管理員）', keysDesc: '伺服器尚未設定通知金鑰。請在此產生一對金鑰，然後在 Cloudflare 開啟 Workers & Pages → smart-dashboard → Settings → Variables and Secrets，以相同名稱加入為 Secret。請勿公開私密金鑰。',
     genBtn: '產生金鑰',
@@ -18,19 +18,21 @@ const TEXT = {
 };
 const MSG = {
   en: { checking: 'Checking…', unsupported: 'This browser can\'t receive notifications.', needInstall: 'Open from the Home Screen icon to turn on.',
-    off: 'Off', on: 'On for this phone', denied: 'Blocked. Turn on in Settings → Notifications → HK Dashboard.',
-    notReady: 'Not available yet: the server isn\'t set up.', working: 'Working…', sent: 'Sent. It should arrive in a few seconds.',
-    failed: 'Couldn\'t send. Try turning notifications off and on again.', netErr: 'No connection. Try again.', copied: 'Keys generated. Copy each one into Cloudflare.',
-    noFavs: 'No favourites yet. Save a bus stop in Bus or a station in MTR, then come back here.', needOn: 'Turn on notifications above to use alerts.',
+    off: 'Off', on: 'On for this device', denied: 'Blocked. Turn on in Settings → Notifications → HK Dashboard.',
+    deniedWeb: 'Blocked. Allow notifications for this site in your browser settings, then reload.',
+    notReady: 'Notifications aren\'t available yet. Try again later.', working: 'Working…', sent: 'Sent. It should arrive in a few seconds.',
+    failed: 'Couldn\'t send the test. Try again in a minute.', enableFailed: 'Couldn\'t turn on notifications. Check your connection and try again.', netErr: 'No connection. Try again.', copied: 'Keys generated. Copy each one into Cloudflare.',
+    noFavs: 'No favourites yet. Save a stop in Bus or a station in MTR, then come back here.', needOn: 'Turn on notifications above to use alerts.',
     saved: 'Saved. Alerts work even when the app is closed.', saveFailed: 'Couldn\'t save. Check your connection and try again.',
-    from: 'From', to: 'to', when: 'Alert when', minAway: 'min away', towards: 'Towards', days: ['S','M','T','W','T','F','S'], to2: 'To' },
+    from: 'From', to: 'to', when: 'Alert when', minAway: 'min away', towards: 'Towards', days: ['S','M','T','W','T','F','S'], dayNames: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], to2: 'To', alertFor: t => `Alert for ${t}` },
   tc: { checking: '檢查中…', unsupported: '此瀏覽器不能接收通知。', needInstall: '請由主畫面圖示開啟後再開啟通知。',
-    off: '未開啟', on: '此手機已開啟', denied: '已被封鎖。請到「設定」→「通知」→ HK Dashboard 開啟。',
-    notReady: '暫未可用：伺服器尚未設定。', working: '處理中…', sent: '已發送，幾秒內會收到。',
-    failed: '未能發送。請嘗試關閉再開啟通知。', netErr: '未能連線，請再試。', copied: '已產生金鑰，請逐一複製到 Cloudflare。',
-    noFavs: '暫未有收藏。請先在巴士收藏車站，或在港鐵收藏車站，再返回此頁。', needOn: '請先在上方開啟通知，才可使用提示。',
+    off: '未開啟', on: '此裝置已開啟', denied: '已被封鎖。請到「設定」→「通知」→ HK Dashboard 開啟。',
+    deniedWeb: '已被封鎖。請在瀏覽器設定中允許此網站發出通知，然後重新載入。',
+    notReady: '通知暫未可用，請稍後再試。', working: '處理中…', sent: '已發送，幾秒內會收到。',
+    failed: '未能發送測試通知，請稍後再試。', enableFailed: '未能開啟通知，請檢查網絡後再試。', netErr: '未能連線，請再試。', copied: '已產生金鑰，請逐一複製到 Cloudflare。',
+    noFavs: '暫未有收藏。請先在巴士收藏巴士站，或在港鐵收藏車站，再返回此頁。', needOn: '請先在上方開啟通知，才可使用提示。',
     saved: '已儲存。即使關閉 App 亦會收到提示。', saveFailed: '未能儲存，請檢查網絡後再試。',
-    from: '由', to: '至', when: '到站前', minAway: '分鐘提示', towards: '方向', days: ['日','一','二','三','四','五','六'], to2: '往' },
+    from: '由', to: '至', when: '到站前', minAway: '分鐘提示', towards: '方向', days: ['日','一','二','三','四','五','六'], dayNames: ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'], to2: '往', alertFor: t => `${t} 提示` },
 }[lang];
 
 for (const [id, value] of Object.entries(TEXT[lang])) if ($(id)) $(id).textContent = value;
@@ -38,6 +40,7 @@ for (const [id, value] of Object.entries(TEXT[lang])) if ($(id)) $(id).textConte
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 const supported = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const deniedText = () => isIOS ? MSG.denied : MSG.deniedWeb;
 const SUB_KEY = 'dashboard_push_subscription';
 const ALERTS_KEY = 'dashboard_alerts';
 let pushOn = false;
@@ -83,7 +86,7 @@ async function init() {
     $('enableBtn').disabled = true;
     return;
   }
-  if (Notification.permission === 'denied') { setStatus(MSG.denied, 'warn'); $('enableBtn').disabled = true; return; }
+  if (Notification.permission === 'denied') { setStatus(deniedText(), 'warn'); $('enableBtn').disabled = true; return; }
   if (key && !key.configured) { setStatus(MSG.notReady, 'warn'); $('enableBtn').disabled = true; return; }
 
   try {
@@ -102,7 +105,7 @@ $('enableBtn').onclick = async () => {
   try {
     // iOS only shows the permission prompt when it comes straight from a tap.
     const permission = await Notification.requestPermission();
-    if (permission !== 'granted') { setStatus(MSG.denied, 'warn'); say(''); return; }
+    if (permission !== 'granted') { setStatus(deniedText(), 'warn'); say(''); return; }
     const key = await serverKey();
     if (!key.configured) { setStatus(MSG.notReady, 'warn'); say(''); return; }
     const reg = await registration();
@@ -114,7 +117,7 @@ $('enableBtn').onclick = async () => {
     showOn();
     say('');
   } catch (e) {
-    say(MSG.failed);
+    say(MSG.enableFailed);
   }
 };
 
@@ -177,13 +180,13 @@ function renderFavs() {
     const a = alertFor(f), on = !!(a && a.on);
     const times = [3, 5, 8, 10, 15];
     const set = on ? `<div class="fa-set">
-      <div class="days">${MSG.days.map((d, i) => `<button type="button" data-day="${i}" class="${a.days.includes(i) ? 'on' : ''}">${esc(d)}</button>`).join('')}</div>
+      <div class="days">${MSG.days.map((d, i) => `<button type="button" data-day="${i}" class="${a.days.includes(i) ? 'on' : ''}" aria-pressed="${a.days.includes(i)}" aria-label="${esc(MSG.dayNames[i])}">${esc(d)}</button>`).join('')}</div>
       <div class="fa-row">${esc(MSG.from)} <input type="time" data-k="start" value="${esc(a.start)}"> ${esc(MSG.to)} <input type="time" data-k="end" value="${esc(a.end)}"></div>
       <div class="fa-row">${esc(MSG.when)} <select data-k="lead">${times.map(n => `<option value="${n}" ${n === a.lead ? 'selected' : ''}>${n}</option>`).join('')}</select> ${esc(MSG.minAway)}</div>
       ${f.kind === 'mtr' ? `<div class="fa-row">${esc(MSG.towards)} <select data-k="dir">${['UP', 'DOWN'].map(d => `<option value="${d}" ${a.dir === d ? 'selected' : ''}>${esc(MSG.to2)} ${esc(f.ends[d])}</option>`).join('')}</select></div>` : ''}
     </div>` : '';
     return `<div class="fa" data-id="${esc(f.id)}"><div class="fa-head"><span class="fa-ic ${f.kind}">${f.kind === 'mtr' ? '🚇' : '🚌'}</span><div><strong>${esc(f.title)}</strong><small>${esc(f.stop)}</small></div>
-      <label class="switch"><input type="checkbox" data-k="on" ${on ? 'checked' : ''} ${pushOn ? '' : 'disabled'} aria-label="${esc(f.title)}"><span></span></label></div>${set}</div>`;
+      <label class="switch"><input type="checkbox" data-k="on" ${on ? 'checked' : ''} ${pushOn ? '' : 'disabled'} aria-label="${esc(MSG.alertFor(f.title))}"><span></span></label></div>${set}</div>`;
   }).join('');
   if (!pushOn) $('favMsg').textContent = MSG.needOn;
 }
