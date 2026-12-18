@@ -33,19 +33,19 @@ const UI_ZH = {
  'Hong Kong ·':'香港 ·', 'HONG KONG ·':'香港 ·',
  'Nearby':'附近','Nearby Stops':'附近巴士站','Favourites':'收藏','Routes':'路線','Settings':'設定',
  'Services around your location':'搜尋附近巴士路線','Your frequently used journeys':'常用巴士路線',
- 'Find a Route':'搜尋路線','One entry per route and direction':'按路線及方向顯示','Catalogue, data and permissions':'資料及偏好設定',
+ 'Find a Route':'搜尋路線','One entry per route and direction':'按路線及方向顯示','Language, favourites and data':'語言、收藏及資料',
  'LIVE MODE':'即時模式','DEMO PREVIEW':'示範模式','Go live':'使用即時資料','Preview UI':'預覽介面',
  'Sample data · not live':'示範資料 · 非即時','Routes and directions':'路線及方向','Route number or stop name':'路線號碼或巴士站名稱',
  'Showing matching routes and directions.':'顯示符合搜尋條件的路線及方向。',
  'No matching routes. Try another number or stop name.':'找不到符合的路線，請輸入其他路線號碼或站名。',
  'Showing the first 100 results; refine your search.':'只顯示首 100 項，請縮窄搜尋範圍。',
- 'Enter a route number to find its direction and verified stops.':'輸入路線號碼，查找行車方向及已核實的巴士站。',
+ 'Pick a route to see its stops, fares and live arrivals.':'選擇路線即可查看巴士站、車費及即時到站時間。',
  'All':'全部','Inbound':'回程','Outbound':'去程','Long Win':'龍運','Citybus':'城巴','KMB':'九巴',
- 'Checking live arrivals':'正在查詢即時到站時間','Upcoming buses':'即將到站巴士','Checking ETA…':'正在查詢到站時間…','No upcoming ETA':'暫無預計到站班次','ETA unavailable':'無法取得到站資料',
+ 'Checking live arrivals':'正在查詢即時到站時間','Upcoming buses':'即將到站巴士','Checking…':'查詢中…','No arrival times':'暫無到站時間','Times unavailable':'未能取得到站時間',
  'Nearby bus services':'附近巴士路線','Locate me':'定位','⌖ Locate me':'⌖ 定位','☆ Add favourite':'☆ 加入收藏','★ Remove favourite':'★ 移除收藏','↻ Refresh':'↻ 重新整理','Routes near you':'附近路線',
  'No routes yet. Allow location access while in Hong Kong.':'暫未找到路線，請在香港使用時允許讀取位置。',
  'Checking your location… Tap Locate me if needed':'正在定位… 如有需要請按「定位」',
- 'Illustration only':'僅供示範','ETA':'到站時間','No ETA':'暫無預報','Error':'錯誤','Due':'即將到站',
+ 'Illustration only':'僅供示範','ETA':'到站時間','No times':'暫無班次','Unavailable':'未能取得','Due':'即將到站',
  'Saved bus stops':'已收藏巴士站','Favourite stops':'收藏巴士站','Your chosen route, direction and boarding stop':'已儲存的路線、方向及上車站','Tap for arrivals · swipe left to remove':'按一下查看到站 · 向左掃可移除',
  'No favourites saved. Add one from Routes or Nearby.':'尚未收藏巴士站，可從「路線」或「附近」新增。',
  'Add a favourite':'新增收藏','Export backup':'匯出備份',
@@ -65,12 +65,12 @@ const UI_ZH = {
  'Loading…':'載入中…','Loading stop name…':'正在載入站名…','Loading English name…':'正在載入英文站名…',
  'Stop name unavailable':'無法取得站名', 'Nearest':'最近','stops · Ordered from first stop to terminus':'站 · 按行車次序由起點至終點','Checking KMB / Citybus official stop lists…':'正在查閱九巴／城巴官方站點資料…',
  'Try again':'重試','Select your boarding stop':'選擇上車站',
- 'No verified stops available for this service.':'此路線目前沒有已核實的巴士站。',
+ 'No stops found for this route.':'找不到此路線的巴士站。',
  'Upcoming bus arrivals':'即將抵站班次','Loading arrival predictions…':'正在載入到站預報…',
- 'No ETA currently predicted for this verified stop.':'此站暫時沒有預計到站時間。',
- 'Requesting real-time arrivals from official operators…':'正在向巴士公司取得即時到站資料…',
+ 'No arrival times for this stop right now.':'此站暫時沒有到站時間。',
+ 'Getting live arrival times…':'正在取得即時到站時間…',
  'Demo sample only — arrival predictions are not live.':'僅供示範，非即時到站資料。',
- 'No ETA predicted by the operator for this verified stop right now. This is not necessarily a cancelled service.':'巴士公司暫未提供此站的預計到站時間，並不代表服務取消。',
+ 'No arrival times right now. This doesn’t mean the service is cancelled.':'暫時沒有到站時間，並不代表服務取消。',
  'API unavailable:':'API 暫時無法使用：','Some operators unavailable:':'部分巴士公司資料暫時無法使用：',
  'Some operators could not be loaded:':'部分巴士公司資料無法載入：',
  'Cannot verify route stops:':'無法核實路線站點：','API request error:':'API 請求錯誤：',
@@ -84,9 +84,9 @@ const UI_ZH = {
  'Location is not available in this browser.':'此瀏覽器無法使用定位功能。',
  'Finding your location…':'正在取得你的位置…',
  'Location permission denied. Allow location for this site in your browser settings.':'位置權限已被拒絕，請在瀏覽器設定中允許此網站讀取位置。',
- 'Current position unavailable.':'無法取得目前位置。','Location request timed out.':'定位逾時。',
- 'You appear to be outside Hong Kong; Nearby needs a Hong Kong GPS position.':'目前位置似乎不在香港；附近路線功能只支援香港。',
- 'Location found. Loading the stop catalogue…':'已定位，正在載入巴士站資料…',
+ 'Couldn’t find your location. Tap Locate me to try again.':'未能取得你的位置，請按「定位」再試。','Finding your location took too long. Tap Locate me to try again.':'定位時間過長，請按「定位」再試。',
+ 'You seem to be outside Hong Kong. Nearby only works in Hong Kong.':'你似乎不在香港。附近功能只適用於香港。',
+ 'Location found. Loading bus stops…':'已定位，正在載入巴士站…',
  'Demo mode uses illustrative arrival times.':'示範模式顯示模擬到站時間。',
  'Live mode active. Choose a route and boarding stop.':'已切換至即時模式，請選擇路線及上車站。',
  'Switch to Live mode to use GPS.':'請切換至即時模式以使用 GPS。',
@@ -95,7 +95,7 @@ const UI_ZH = {
  'Favourites imported.':'已匯入收藏。','Stop catalogue':'巴士站資料庫',
  'Export':'匯出','Import':'匯入','Routes near you':'附近路線',
  'No routes found':'找不到路線', 'Bus stop':'巴士站','ETA ›':'到站 ›',
- 'Remove all saved favourites on this browser?':'確定要刪除此瀏覽器所有收藏嗎？',
+ 'Remove all favourite stops from this browser? This can’t be undone.':'確定要移除此瀏覽器的所有收藏巴士站嗎？此操作無法復原。',
  'Refresh arrivals':'更新到站資料','Close':'關閉','Dashboard':'主頁'
 };
 const UI_EN_FROM_ZH=Object.fromEntries(Object.entries(UI_ZH).map(([en,zh])=>[zh,en]));
@@ -127,7 +127,7 @@ function translatePhrase(s){
    [/^(.+) · (Outbound|Inbound)$/,(m,a,d)=>a+' · '+UI_ZH[d]],
    [/^(.+) · (Outbound|Inbound) · (.*)$/,(m,a,d,b)=>a+' · '+UI_ZH[d]+' · '+b],
    [/^Some operators could not be loaded: (.*)$/,(m,x)=>'部分巴士公司資料無法載入：'+x],
-   [/^No ETA currently predicted for this verified stop\.$/,(m)=>UI_ZH[m]],
+   [/^No arrival times for this stop right now\.$/,(m)=>UI_ZH[m]],
    [/^([\d,]+) route-stop records imported\.$/,(m,n)=>'已匯入 '+n+' 項站點紀錄。'],
    [/^Imported ([\d,]+) route-stop records\.$/,(m,n)=>'已匯入 '+n+' 項站點紀錄。']
   ];
@@ -321,7 +321,7 @@ function groupRows(groups,mode='normal'){return groups.map((g,i)=>{
  const boardingName=first?.stopName|| (boarding?localizedStop(boarding):'Bus stop');
  const arrival=mode==='nearby'?`<span class="nearby-route-eta ${first?'has-eta':n?.pending?'checking-eta':'no-eta'}">${first?
    `<strong>${etaMinutes(first.at)===0?(state.lang==='tc'?'即將到站':'Due'):etaMinutes(first.at)+(state.lang==='tc'?' 分鐘':' min')}</strong><small>${esc(names[first.operator]||first.operator)}</small>`:
-   `<small>${n?.pending?'Checking ETA…':n?.failed?'ETA unavailable':'No upcoming ETA'}</small>`}</span>`:'';
+   `<small>${n?.pending?'Checking…':n?.failed?'Times unavailable':'No arrival times'}</small>`}</span>`:'';
  const nearest=mode==='nearby'&&Number.isFinite(g.nearestDistance)?` · ${distanceText(g.nearestDistance)}`:'';
  const destination=mode==='nearby'?`${state.lang==='tc'?'往':'To'} ${esc(localizedDestination(g))}`:'';
  return `<button class="route-group ${mode==='nearby'?'nearby-route':''}" data-action="openGroup" data-group="${esc(g.key)}">
@@ -334,7 +334,7 @@ function favouriteETAMarkup(f,i){
  if(state.demo)return `<span class="fv-when none" data-fav-eta="${i}"></span>`;
  const result=combinedETAs(f),first=result?.arr[0],tc=state.lang==='tc';
  if(first){const m=etaMinutes(first.at);return `<span class="fv-when" data-fav-eta="${i}">${m===0?`<b>${tc?'即將到站':'Due'}</b>`:`<b>${m}</b><small>${tc?'分鐘':'min'}</small>`}</span>`;}
- return `<span class="fv-when ${result?'none':'wait'}" data-fav-eta="${i}">${!result?'…':result.errors.length?'ETA unavailable':'No upcoming ETA'}</span>`;
+ return `<span class="fv-when ${result?'none':'wait'}" data-fav-eta="${i}">${!result?'…':result.errors.length?'Times unavailable':'No arrival times'}</span>`;
 }
 // Favourites show each saved stop's next arrival without opening it.
 function refreshFavouriteETAs(force=false){
@@ -350,7 +350,7 @@ function favouriteRows(){const arr=state.demo?demoStops:state.favourites;return 
 function favourites(){const fs=state.demo?demoStops:state.favourites,n=fs.length;
  return `<div class="fv-head"><h2>Favourite stops</h2><span>${state.lang==='tc'?`已收藏 ${n} 個`:`${n} saved`}</span></div>${n?`<div class="fv-list">${favouriteRows()}</div><p class="fv-help">Tap for arrivals · swipe left to remove</p>`:'<div class="fv-empty">No favourites saved. Add one from Routes or Nearby.</div>'}<div class="buttons"><button class="primary-button" data-view="browse">Add a favourite</button><button class="ghost-button" data-action="exportFav">Export backup</button></div>`;}
 function browse(){const q=state.query.trim(), groups=q?routeResults():[], exact=q&&groups.length>0&&groups.every(g=>g.route===clean(q)), same=groups.filter(g=>g.route===clean(q)), more=same.length?groups.filter(g=>g.route!==clean(q)):[];
- return `<div class="card search-card"><label class="card-title" for="routeSearch">Route number or stop name</label><input id="routeSearch" class="field" autocomplete="off" enterkeyhint="search" placeholder="e.g. 102 or Central" value="${esc(state.query)}"/>${q&&!exact?'<p class="small-note search-hint">Showing matching routes and directions.</p>':''}</div><div class="operator-row route-filters">${['ALL',...operators].map(op=>`<button data-action="filterOp" data-value="${op}" class="${state.operator===op?'selected':''}">${op==='ALL'?'All':esc(op)}</button>`).join('')}</div><section id="routeResults" class="route-results">${q?`${line('Routes and directions',`${fmt((more.length?same:groups).length)} grouped result${(more.length?same:groups).length===1?'':'s'}`)}<div class="card no-gap">${groups.length?groupRows((more.length?same:groups).slice(0,100)):'<div class="empty">No matching routes. Try another number or stop name.</div>'}</div>${more.length?`${line(`Routes starting with ${clean(q)}`,`${fmt(more.length)} grouped result${more.length===1?'':'s'}`)}<div class="card no-gap">${groupRows(more.slice(0,100))}</div>`:''}${groups.length>100?'<p class="small-note">Showing the first 100 results; refine your search.</p>':''}`:'<div class="search-empty">Enter a route number to find its direction and verified stops.</div>'}</section>`;}
+ return `<div class="card search-card"><label class="card-title" for="routeSearch">Route number or stop name</label><input id="routeSearch" class="field" autocomplete="off" enterkeyhint="search" placeholder="${state.lang==='tc'?'例如 102 或 中環':'e.g. 102 or Central'}" value="${esc(state.query)}"/>${q&&!exact?'<p class="small-note search-hint">Showing matching routes and directions.</p>':''}</div><div class="operator-row route-filters">${['ALL',...operators].map(op=>`<button data-action="filterOp" data-value="${op}" class="${state.operator===op?'selected':''}">${op==='ALL'?'All':esc(names[op]||op)}</button>`).join('')}</div><section id="routeResults" class="route-results">${q?`${line('Routes and directions',`${fmt((more.length?same:groups).length)} grouped result${(more.length?same:groups).length===1?'':'s'}`)}<div class="card no-gap">${groups.length?groupRows((more.length?same:groups).slice(0,100)):'<div class="empty">No matching routes. Try another number or stop name.</div>'}</div>${more.length?`${line(`Routes starting with ${clean(q)}`,`${fmt(more.length)} grouped result${more.length===1?'':'s'}`)}<div class="card no-gap">${groupRows(more.slice(0,100))}</div>`:''}${groups.length>100?'<p class="small-note">Showing the first 100 results; refine your search.</p>':''}`:'<div class="search-empty">Pick a route to see its stops, fares and live arrivals.</div>'}</section>`;}
 function nearby(){
  const candidates=state.demo?demoStops.flatMap(f=>f.variants):state.nearby;
  const groups=makeGroups(candidates);groups.forEach(g=>{g.nearestDistance=Math.min(...g.items.map(x=>state.position&&goodPosition(x)?distance(state.position.lat,state.position.lng,x.lat,x.lng):Infinity));});
@@ -370,8 +370,8 @@ function nearby(){
  const progress=state.position&&scan?.running&&scan.total?`<div class="nearby-progress" role="progressbar" aria-label="${state.lang==='tc'?'正在查詢附近巴士站':'Checking nearby stops'}" aria-valuemin="0" aria-valuemax="${scan.total}" aria-valuenow="${scan.checked}"><span style="width:${Math.max(4,Math.round(scan.checked/scan.total*100))}%"></span></div>`:'';
  const inventoryWarning=nearbyETAState.officialKMBError?`<button class="nearby-warn" data-action="nearbyWarning" aria-label="${state.lang==='tc'?'資料提示':'Data notice'}">⚠</button>`:'';
  const active=live.length?nearbyStopSectionsHTML(live):'';
- const other=remaining.length?`<div class="nearby-list-label nearby-secondary-label">${scan?.running||nearbyETAState.officialKMBPending?(state.lang==='tc'?'正在查詢其他巴士站':'Checking other stops'):(state.lang==='tc'?'其他附近路線 · 暫無預計到站時間':'Other nearby routes · No ETA confirmed at nearby stops')}</div>${groupRows(remaining.slice(0,75),'nearby')}`:'';
- const pending=!live.length&&(scan?.running||nearbyETAState.officialKMBPending)?`<div class="nearby-wait">${state.lang==='tc'?'正在查詢附近各巴士公司的即時到站資料…':'Checking official ETAs for nearby boarding stops…'}</div>`:'';
+ const other=remaining.length?`<div class="nearby-list-label nearby-secondary-label">${scan?.running||nearbyETAState.officialKMBPending?(state.lang==='tc'?'正在查詢其他巴士站':'Checking other stops'):(state.lang==='tc'?'其他附近路線 · 暫無到站時間':'Other routes nearby · No arrival times right now')}</div>${groupRows(remaining.slice(0,75),'nearby')}`:'';
+ const pending=!live.length&&(scan?.running||nearbyETAState.officialKMBPending)?`<div class="nearby-wait">${state.lang==='tc'?'正在查詢附近各巴士公司的即時到站資料…':'Checking arrival times at stops near you…'}</div>`:'';
  const rows=active+pending+other||(state.position?`<div class="empty">${state.lang==='tc'?'此範圍內沒有已確認的巴士站。':'No verified nearby stops found in this radius.'}</div>`:'<div class="empty">No routes yet. Allow location access while in Hong Kong.</div>');
  return `<div class="nearby-toolbar"><select class="select" id="radiusSelect" aria-label="Search radius">${[300,450,800,1200].map(n=>`<option value="${n}" ${n===state.radius?'selected':''}>${n} m</option>`).join('')}</select>${state.position?`<span class="nearby-gps">GPS ±${Math.round(state.position.accuracy)}m</span>`:''}${inventoryWarning}<button class="nearby-locate" data-action="locate"><span aria-hidden="true">⌖</span> <span>Locate me</span></button></div>${progress}<div class="section-sub nearby-summary">${esc(subtitle)}</div><div class="card no-gap nearby-results">${rows}</div>`;
 }
@@ -413,7 +413,7 @@ function settings(){return `${line('Preferences','Choose your language and start
  <div class="diag-section"><div class="card-title">Diagnostics</div><p class="small-note">Live ETA uses the KMB and Citybus public APIs. API errors are shown rather than guessed.</p><div class="buttons"><button class="ghost-button" data-action="clearETAs">Clear ETA cache</button><button class="ghost-button" data-action="clearFav">Clear favourites</button></div></div> <div class="diag-section"><div class="card-title">Joint-route stop mapping</div><p class="small-note">${state.stopLinkStatus.loaded?(state.lang==='tc'?`${fmt(state.stopLinkStatus.coverage.mapped_routes)} / ${fmt(state.stopLinkStatus.coverage.discovered_joint_routes)} 條聯營路線 · ${fmt(state.stopLinkStatus.coverage.accepted_stop_pairs)} 組跨公司巴士站配對 · ${fmt(state.stopLinkStatus.coverage.unresolved_routes)} 條未能確認`:`${fmt(state.stopLinkStatus.coverage.mapped_routes)} / ${fmt(state.stopLinkStatus.coverage.discovered_joint_routes)} joint routes · ${fmt(state.stopLinkStatus.coverage.accepted_stop_pairs)} operator stop pairs · ${fmt(state.stopLinkStatus.coverage.unresolved_routes)} unresolved`):(state.lang==='tc'?'尚未載入配對資料 — 使用保守配對模式 (':'Not loaded — using conservative matching (')+esc(state.stopLinkStatus.error||'Check stop-links.json')+')'}</p></div>
  <div class="diag-section"><div class="card-title">Bus catalogue</div><div class="stat-grid"><div class="stat"><div class="label">Route-stop records</div><div class="value">${fmt(state.catalogue.length)}</div></div><div class="stat"><div class="label">Routes / directions</div><div class="value">${fmt(state.groups.length)}</div></div><div class="stat"><div class="label">Last generated</div><div class="value muted" style="font-size:16px">${esc(state.catalogueDate||'Not loaded')}</div></div><div class="stat"><div class="label">Hong Kong time</div><div class="value muted" style="font-size:16px">${esc(hkTime())}</div></div></div><p class="small-note">Stop data is used for discovery. Official operator lists verify boarding stops.</p><button class="ghost-button" data-action="importCat">Import catalogue JSON</button></div></details>
  <p class="small-note app-version">${state.lang==='tc'?'版本':'Version'} ${esc(APP_VERSION)}</p>`;}
-function render(){const titles={favourites:['Favourites','Your frequently used journeys'],nearby:['Nearby Stops',''],browse:['Find a Route','One entry per route and direction'],settings:['Settings','Catalogue, data and permissions']};
+function render(){const titles={favourites:['Favourites','Your frequently used journeys'],nearby:['Nearby Stops',''],browse:['Find a Route','One entry per route and direction'],settings:['Settings','Language, favourites and data']};
  const [title,desc]=titles[state.view];$('#pageTitle').textContent=title;$('#pageCaption').textContent=desc;$('#pageCaption').classList.toggle('hidden',!desc);
  $('#todayLabel').textContent='HONG KONG · '+hkDate().toUpperCase()+' · '+hkTime();
  document.querySelectorAll('.nav-btn').forEach(el=>el.classList.toggle('selected',el.dataset.view===state.view));
@@ -569,8 +569,8 @@ async function officialGroup(g,extraServices=[]){
  const ops=g.operators || [...new Set(g.items.map(i=>i.operator))];
  const jobs=[];for(const op of ops){const candidates=g.items.filter(i=>i.operator===op),services=op==='CTB'?['1']:regularServices(candidates,extraServices.filter(x=>x.operator===op).map(x=>x.service_type));
    for(const service of services)jobs.push({op,service,direction:candidates[0]?.direction||g.direction});}
- const settled=await Promise.all(jobs.map(async job=>{try{return {job,stops:await getOfficialStops(job.op,g.route,job.direction,job.service)}}catch(e){return {job,error:e.message}}}));
- const warnings=settled.filter(z=>z.error).map(z=>z.job.op+': '+z.error),raw=settled.flatMap(z=>z.stops||[]);
+ const settled=await Promise.all(jobs.map(async job=>{try{return {job,stops:await getOfficialStops(job.op,g.route,job.direction,job.service)}}catch(e){console.warn('Route stops failed',job.op,e.message);return {job,error:e.message}}}));
+ const warnings=settled.filter(z=>z.error).map(z=>z.job.op),raw=settled.flatMap(z=>z.stops||[]);
  const match=new Map(g.items.map(it=>[it.operator+'|'+it.direction+'|'+it.stop_id,it]));
  const merged=new Map();for(const record of raw){const key=record.operator+'|'+record.route+'|'+record.direction+'|'+record.stop_id;if(!merged.has(key)){
   const m=match.get(record.operator+'|'+record.direction+'|'+record.stop_id);
@@ -987,20 +987,22 @@ async function openGroup(key,nearbyCard=null){
   drawStopPicker(token);void resolveStopDetails(data,group,token);
   void loadStopFares().then(()=>{if(token===state.dialogToken)drawStopPicker(token);});
   if(focusIndex>=0){scrollToStop($(`#modalBody [data-stop-index="${focusIndex}"]`));void updateRowETA(focusIndex,token);}
- }catch(e){if(token===state.dialogToken)$('#modalBody').innerHTML='<div class="notice">Cannot verify route stops: '+esc(e.message)+'</div><button class="ghost-button" data-action="retryRoute">Try again</button>';}
+ }catch(e){if(token===state.dialogToken)$('#modalBody').innerHTML='<div class="notice">'+(state.lang==='tc'?'未能載入此路線的巴士站，請檢查網絡後再試。':'Couldn’t load this route’s stops. Check your connection and try again.')+'</div><button class="ghost-button" data-action="retryRoute">Try again</button>';}
 }
 
 const stopKey=s=>s.variants.map(itemID).sort().join('~');
 function combinedETAs(s){const gathered=s.variants.map(v=>state.etas.get(itemID(v)));if(!gathered.every(Boolean))return null;
- return {arr:gathered.flatMap(x=>x.arr||[]).sort((a,b)=>a.at-b.at).slice(0,6),errors:gathered.filter(x=>x.error).map(x=>x.error)};
+ return {arr:gathered.flatMap(x=>x.arr||[]).sort((a,b)=>a.at-b.at).slice(0,6),errors:gathered.filter(x=>x.error).map(x=>x.operator)};
 }
+// Bus company names for messages, in the page language: "KMB and Citybus", "九巴、城巴".
+function operatorList(codes){const tc=state.lang==='tc',list=[...new Set(codes)].map(o=>tc?UI_ZH[names[o]]||names[o]||o:names[o]||o);return tc?list.join('、'):list.join(' and ');}
 function etaMinutes(at){return Math.max(0,Math.ceil((at-Date.now())/60000));}
 function stopETAMarkup(s){if(state.demo)return '<strong>3 min</strong>';
  const result=combinedETAs(s);if(!result)return '<span class="muted">···</span>';
  if(result.arr.length){const first=result.arr[0],mins=etaMinutes(first.at);
   return '<span class="first-eta"><strong>'+(mins===0?'Due':mins+' min')+'</strong><small>'+esc(names[first.operator]||first.operator)+'</small></span>';
  }
- return '<span class="muted">'+(result.errors.length?'Error':'No ETA')+'</span>';
+ return '<span class="muted">'+(result.errors.length?'Unavailable':'No times')+'</span>';
 }
 function stopExpandedMarkup(s){const data=state.demo?{arr:[3,12,24].map(n=>({at:Date.now()+n*60000,operator:s.variants[0].operator})),errors:[]}:combinedETAs(s);
  const arrivals=data?.arr||[],errors=data?.errors||[];
@@ -1016,8 +1018,8 @@ function stopExpandedMarkup(s){const data=state.demo?{arr:[3,12,24].map(n=>({at:
  }
  if(!data)html+='<p class="small-note loading">Loading arrival predictions…</p>';
  else if(arrivals.length)html+='<div class="eta-inline">'+arrivals.map(x=>'<span class="eta-inline-chip"><strong>'+esc(etaMinutes(x.at)===0?'Due':etaMinutes(x.at)+' min')+'</strong><small>'+esc(names[x.operator])+'</small></span>').join('')+'</div>';
- else html+='<p class="small-note">'+(errors.length?'API unavailable: '+esc(errors.join(' · ')):'No ETA currently predicted for this verified stop.')+'</p>';
- if(errors.length&&arrivals.length)html+='<p class="small-note">Some operators unavailable: '+esc(errors.join(' · '))+'</p>';
+ else html+='<p class="small-note">'+(errors.length?esc(state.lang==='tc'?`未能取得${operatorList(errors)}的到站時間，請稍後再試。`:`Couldn’t get arrival times from ${operatorList(errors)}. Try again in a moment.`):'No arrival times for this stop right now.')+'</p>';
+ if(errors.length&&arrivals.length)html+='<p class="small-note">'+esc(state.lang==='tc'?`未能取得${operatorList(errors)}的到站時間。`:`Times from ${operatorList(errors)} didn’t load.`)+'</p>';
  html+='<div class="expanded-actions"><button class="primary-button" data-action="saveExpanded" type="button">'+(isFavourite(s)?'★ Remove favourite':'☆ Add favourite')+'</button><button class="ghost-button" data-action="refreshExpanded" type="button">↻ Refresh</button></div></div>';
  return html;
 }
@@ -1030,9 +1032,9 @@ function drawStopPicker(token){if(token!==state.dialogToken)return;
  const highlightedIndex=focusIndex>=0?focusIndex:closestIndex;
  let body='<div class="stop-picker-caption">Select your boarding stop</div>';
  if(state.verified.length){const fare=state.currentGroup?routeFare(state.currentGroup):null;body+='<p class="small-note journey-summary">'+fmt(state.verified.length)+' stops'+(fare!==null?' · Full fare '+fareLabel(fare):'')+' · Ordered from first stop to terminus</p>';}
- if(state.routeFailures.length)body+='<div class="notice">Some operators could not be loaded: '+esc(state.routeFailures.join('; '))+'</div>';
+ if(state.routeFailures.length)body+='<div class="notice">'+esc(state.lang==='tc'?`未能載入${operatorList(state.routeFailures)}的巴士站，部分車站可能未有顯示。`:`Couldn’t load stops from ${operatorList(state.routeFailures)}, so some stops may be missing.`)+'</div>';
  if(state.loadingNames>0)body+='<p class="small-note" aria-live="polite">'+fmt(state.loadingNames)+' stop names are being verified in the background.</p>';
- if(!state.verified.length)body+='<div class="notice">No verified stops available for this service.</div>';
+ if(!state.verified.length)body+='<div class="notice">No stops found for this route.</div>';
  const fares=stopFares(state.verified,state.currentGroup);
  if(state.verified.length)body+='<div class="result-list stop-list">'+state.verified.map((s,i)=>{
  const expanded=state.expandedStopKey===stopKey(s);
@@ -1080,19 +1082,19 @@ async function fetchETA(it,key){
  const now=Date.now();const arr=json.data.filter(x=>clean(x.route)===it.route && (!x.dir||x.dir===it.direction) && (!x.stop||clean(x.stop)===it.stop_id) && x.eta)
  .map(x=>({at:Date.parse(x.eta),operator:it.operator,remark:String((state.lang==='en'?x.rmk_en:x.rmk_tc)||x.rmk_en||x.rmk_tc||'')})).filter(x=>Number.isFinite(x.at)&&x.at>=now-30000&&x.at<=now+10800000).sort((a,b)=>a.at-b.at);
  const out={time:Date.now(),arr:arr.slice(0,3)};state.etas.set(key,out);return out;
- }catch(e){const out={time:Date.now(),arr:[],error:e.message};state.etas.set(key,out);return out;}}
+ }catch(e){console.warn('ETA failed',it.operator,e.message);const out={time:Date.now(),arr:[],error:e.message,operator:it.operator};state.etas.set(key,out);return out;}}
 function isFavourite(s){return state.favourites.some(f=>favID(f)===favID(s));}
 function drawETA(s,results,token){if(token!==state.dialogToken)return;
  const errs=results.filter(x=>x.error),etas=results.flatMap(x=>x.arr||[]).sort((a,b)=>a.at-b.at).slice(0,6),fav=isFavourite(s);
  let html=`<div class="detail"><strong>${esc(localizedStop(s))}</strong><p class="hint">${state.lang==='tc'?'往':'To'} ${esc(localizedDestination(s))}<br>${operatorChips([...new Set(s.variants.map(x=>x.operator))])}</p></div><div class="group-heading">Next bus arrivals · HK time ${esc(hkTime())}</div>`;
  if(state.demo)html+='<div class="notice">Demo sample only — arrival predictions are not live.</div>';
- if(errs.length)html+='<div class="notice">API request error: '+esc(errs.map(x=>x.error).join(' · '))+'. Check your network or browser API permissions.</div>';
+ if(errs.length)html+='<div class="notice">'+esc(state.lang==='tc'?`未能取得${operatorList(errs.map(x=>x.operator))}的到站時間，請檢查網絡後按「重新整理」。`:`Couldn’t get arrival times from ${operatorList(errs.map(x=>x.operator))}. Check your connection and tap Refresh.`)+'</div>';
  if(etas.length)html+='<div class="eta-large">'+etas.map(x=>{const mins=Math.max(0,Math.ceil((x.at-Date.now())/60000));return `<div class="eta-chip"><strong>${mins===0?'Due':mins}</strong><small>${esc(names[x.operator])} · ${mins?'min':'now'}</small></div>`;}).join('')+'</div>';
- else if(!errs.length)html+='<p class="hint">No ETA predicted by the operator for this verified stop right now. This is not necessarily a cancelled service.</p>';
+ else if(!errs.length)html+='<p class="hint">No arrival times right now. This doesn’t mean the service is cancelled.</p>';
  html+=`<div class="two-buttons"><button class="primary-button" data-action="toggleFav">${fav?'★ Remove favourite':'☆ Add favourite'}</button><button class="ghost-button" data-action="refreshStop">↻ Refresh</button></div>${state.currentGroup?'<button class="back-link" data-action="backToStops">← Other stops on this route</button>':''}`;
  $('#modalBody').innerHTML=html;}
 async function showStop(s,force=false){const token=++state.dialogToken;state.currentStop=s;dialog(s.route+' · '+localizedStop(s));
- $('#modalBody').innerHTML='<p class="hint loading">Requesting real-time arrivals from official operators…</p>';
+ $('#modalBody').innerHTML='<p class="hint loading">Getting live arrival times…</p>';
  if(state.demo){const time=Date.now();drawETA(s,[{arr:[3,12,24].map(m=>({at:time+m*60000,operator:s.variants[0].operator}))}],token);return;}
  const result=await Promise.all(s.variants.map(x=>getETA(x,force)));drawETA(s,result,token);}
 function toggleFav(){const s=state.currentStop;if(!s||state.demo){banner('Switch to Live mode to save favourites.');return;}
@@ -1289,7 +1291,7 @@ function startNearbyETAScan(force=false){
  });
 }
 function populateNearby(){if(!state.position||!state.catalogue.length)return;
- if(!goodPosition(state.position)){state.nearby=[];banner('You appear to be outside Hong Kong; Nearby needs a Hong Kong GPS position.');render();return;}
+ if(!goodPosition(state.position)){state.nearby=[];banner('You seem to be outside Hong Kong. Nearby only works in Hong Kong.');render();return;}
  const {lat,lng}=state.position,limit=state.radius,la=limit/110900,lo=limit/(110900*Math.cos(lat*Math.PI/180));
  state.nearby=state.catalogue.filter(x=>goodPosition(x)&&Math.abs(x.lat-lat)<=la&&Math.abs(x.lng-lng)<=lo&&distance(lat,lng,x.lat,x.lng)<=limit);
  banner('');render();startNearbyETAScan();void ensureOfficialKMBStops();
@@ -1297,9 +1299,9 @@ function populateNearby(){if(!state.position||!state.catalogue.length)return;
 function locate(){if(state.demo){banner('Switch to Live mode to use GPS.');return;}
  if(!navigator.geolocation){banner('Location is not available in this browser.');return;}
  banner('Finding your location…');navigator.geolocation.getCurrentPosition(pos=>{const {latitude:lat,longitude:lng,accuracy}=pos.coords;state.position={lat,lng,accuracy};
- if(!state.catalogue.length){banner('Location found. Loading the stop catalogue…');render();return;}
+ if(!state.catalogue.length){banner('Location found. Loading bus stops…');render();return;}
  populateNearby();
- },error=>banner(({1:'Location permission denied. Allow location for this site in your browser settings.',2:'Current position unavailable.',3:'Location request timed out.'})[error.code]||error.message),{enableHighAccuracy:true,timeout:12000,maximumAge:20000});}
+ },error=>banner(({1:'Location permission denied. Allow location for this site in your browser settings.',2:'Couldn’t find your location. Tap Locate me to try again.',3:'Finding your location took too long. Tap Locate me to try again.'})[error.code]||error.message),{enableHighAccuracy:true,timeout:12000,maximumAge:20000});}
 async function indexedGet(key){try{const db=await new Promise((yes,no)=>{const req=indexedDB.open('hk-bus-eta-dashboard',1);req.onupgradeneeded=()=>req.result.createObjectStore('data');req.onsuccess=()=>yes(req.result);req.onerror=()=>no(req.error)});
  return await new Promise((yes,no)=>{const tx=db.transaction('data');const q=tx.objectStore('data').get(key);q.onsuccess=()=>yes(q.result);q.onerror=()=>no(q.error);tx.oncomplete=()=>db.close();});}catch{return null;}}
 async function indexedPut(key,value){try{const db=await new Promise((yes,no)=>{const req=indexedDB.open('hk-bus-eta-dashboard',1);req.onupgradeneeded=()=>req.result.createObjectStore('data');req.onsuccess=()=>yes(req.result);req.onerror=()=>no(req.error)});
@@ -1343,7 +1345,7 @@ document.addEventListener('click',e=>{const nav=e.target.closest('[data-view]');
  if(action==='importFav')$('#favouritesFile').click();
  if(action==='exportFav')download('hk-bus-favourites.json',state.favourites);
  if(action==='clearETAs'){state.etas.clear();nearbyETAState.cache.clear();banner('ETA cache cleared.');if(state.view==='nearby')startNearbyETAScan(true);}
- if(action==='clearFav'&&confirm(state.lang==='tc'?UI_ZH['Remove all saved favourites on this browser?']:'Remove all saved favourites on this browser?')){state.favourites=[];persist('hkbus_favourites_v2',[]);banner('Favourites cleared.');render();}
+ if(action==='clearFav'&&confirm(state.lang==='tc'?UI_ZH['Remove all favourite stops from this browser? This can’t be undone.']:'Remove all favourite stops from this browser? This can’t be undone.')){state.favourites=[];persist('hkbus_favourites_v2',[]);banner('Favourites cleared.');render();}
 });
 persist('hkbus_demo',false); // Retire any saved demo preference from earlier versions.
 $('#refreshButton').addEventListener('click',()=>{state.etas.clear();nearbyETAState.cache.clear();state.routeStops.clear();state.routeOrientation.clear();state.routeOrientationPending.clear();persist(ROUTE_DIRECTION_STORAGE,{});state.groups=makeGroups(state.catalogue);render();if(state.view==='browse'&&state.query.trim())void ensurePhysicalRoute(clean(state.query));if(state.view==='nearby'&&state.position){startNearbyETAScan(true);void ensureOfficialKMBStops();}});

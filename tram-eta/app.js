@@ -12,7 +12,7 @@ const TRAM_PROXY='';
 
 const TEXT={
  en:{home:'Dashboard',eyebrow:'HONG KONG · SMART DASHBOARD',heading:'Tram',badge:'ROUTES & FARES',fromLabel:'From',toLabel:'To',locate:'Locate me',locating:'Finding you…',
-  nearest:'Nearest stop',locateFail:'Location unavailable.',locateDenied:'Location permission is off.',journeyTitle:'Your tram trip',etaLabel:'JOURNEY TIME',min:'min',
+  nearest:'Nearest stop',locateFail:'Couldn’t find your location. Tap Locate me to try again.',locateDenied:'Location is off. Allow location for this site in your browser settings.',journeyTitle:'Your tram trip',etaLabel:'JOURNEY TIME',min:'min',
   towards:'Towards',stops:n=>`${n} stop${n===1?'':'s'}`,adult:'adult',same:'Pick two different stops.',none:'No tram runs directly between these stops.',
   also:'Other trams',liveTitle:'Next trams at this stop',liveNone:'No trams predicted right now.',liveFail:'Live tram times unavailable.',due:'Due',yourWay:'your way',viaRoute:'Route',fare:'Flat fare',
   liveNote:TRAM_PROXY?'Journey time is the timetabled average. Live times from HK Tramways.':'Live tram arrival times aren’t open to other apps, so this shows the routes, stops, journey time and fare from official data. Journey time is the timetabled average.',
@@ -22,7 +22,7 @@ const TEXT={
   about:'Fares are the adult Octopus or cash fare for any distance. JoyYou Card holders aged 60 to 64 pay $2.',
   loading:'Loading tram data…',loadFail:'Could not load tram data. Check your connection and reopen.',updated:d=>`Data ${d}`,nav:{journey:'Journey',routes:'Routes',settings:'Settings'}},
  tc:{home:'主頁',eyebrow:'香港 · 智能交通資訊',heading:'電車資訊',badge:'路線及車費',fromLabel:'由',toLabel:'往',locate:'定位',locating:'正在定位…',
-  nearest:'最近車站',locateFail:'無法取得位置。',locateDenied:'未開啟定位權限。',journeyTitle:'電車行程',etaLabel:'行車時間',min:'分鐘',
+  nearest:'最近車站',locateFail:'未能取得你的位置，請按「定位」再試。',locateDenied:'未開啟定位。請在瀏覽器設定中允許此網站讀取位置。',journeyTitle:'電車行程',etaLabel:'行車時間',min:'分鐘',
   towards:'往',stops:n=>`${n} 個站`,adult:'成人',same:'請選擇兩個不同的車站。',none:'沒有電車直接來往這兩個車站。',
   also:'其他電車',liveTitle:'此站下一班電車',liveNone:'暫時沒有預報班次。',liveFail:'未能取得實時電車資料。',due:'即將到達',yourWay:'適合你',viaRoute:'路線',fare:'劃一車費',
   liveNote:TRAM_PROXY?'行車時間為時間表平均值。實時班次來自香港電車。':'電車實時到站時間未有開放給其他應用程式，因此這裡顯示官方資料中的路線、車站、行車時間及車費。行車時間為時間表平均值。',
@@ -118,6 +118,7 @@ function renderRoutes(){
 
 function texts(){
  const t=T();document.documentElement.lang=state.lang==='tc'?'zh-Hant-HK':'en';
+ $('swapBtn').setAttribute('aria-label',state.lang==='tc'?'對調起點及終點':'Swap From and To');
  for(const [id,k] of [['homeLabel','home'],['eyebrow','eyebrow'],['heading','heading'],['badge','badge'],['fromLabel','fromLabel'],['toLabel','toLabel'],['locateLabel','locate'],
   ['journeyTitle','journeyTitle'],['liveNote','liveNote'],['routesTitle','routesTitle'],['officialLink','official'],['settingsTitle','settingsTitle'],['languageLabel','languageLabel'],
   ['dataTitle','dataTitle'],['aboutTitle','aboutTitle'],['aboutText','about']])txt(id,t[k]);
